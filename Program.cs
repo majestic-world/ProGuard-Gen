@@ -2,6 +2,7 @@ using System.Text;
 
 const string alphabet = "abcdefghijklmnopqrstuvwxyz";
 
+Console.Title = "ProGuard Keygen v1.0";
 Console.WriteLine("=== Pro Guard Dictionary Generator ===");
 Console.WriteLine();
 
