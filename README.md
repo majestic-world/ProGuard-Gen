@@ -58,4 +58,8 @@ Informe a quantidade de palavras e os comprimentos mínimo e máximo. O gerador 
 
 O gerador salva **output.txt** ao lado do executável, com até dez palavras por linha. **Uma nova geração substitui o arquivo anterior.**
 
+## Licença
+
+[Apache License 2.0](./LICENSE).
+
 Crédito: **Mk**.
