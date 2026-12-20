@@ -1,57 +1,61 @@
-# Pro Guard Keygen
+<p align="center">
+  <img src="./assets/icon.ico" width="96" height="96" alt="">
+</p>
 
-> Gerador de dicionário para ofuscação [ProGuard](https://www.guardsquare.com/proguard) — palavras únicas, comprimento variável e estilo camelCase aleatório.
+<h1 align="center">ProGuard Gen</h1>
 
-## Funcionalidades
+<p align="center">
+  <strong>Gerador de dicionários de ofuscação para o ProGuard.</strong><br>
+  Escolha quantas palavras únicas gerar e defina o intervalo de comprimentos.
+</p>
 
-- Gera a quantidade solicitada de palavras únicas, com comprimentos aleatórios dentro do intervalo informado.
-- Usa apenas letras ASCII: a primeira é sempre minúscula, e cada uma das demais tem 40% de chance de ser maiúscula na geração.
-- Rejeita pedidos impossíveis: por exemplo, há apenas 26 palavras distintas de uma letra.
-- Salva `output.txt` ao lado do executável, com cabeçalho e até 10 palavras por linha. Cada execução bem-sucedida substitui o arquivo anterior.
+<p align="center">
+  <img src="https://img.shields.io/badge/Plataformas-Windows%2C%20Linux%20e%20macOS-356FA3" alt="Plataformas: Windows, Linux e macOS">
+  <img src="https://img.shields.io/badge/Linguagem-Go-537383" alt="Linguagem: Go">
+  <img src="https://img.shields.io/badge/Interface-CLI-596574" alt="Interface: linha de comando">
+</p>
 
----
+<p align="center">
+  <a href="#build-e-uso"><strong>Compilar e executar</strong></a> ·
+  <a href="#proguard">Configurar o ProGuard</a>
+</p>
 
-## Exemplo de output
+<br>
 
+<p align="center">
+  <img src="./assets/image.png" width="90%" alt="Terminal no Windows mostrando a geração de 1.024 palavras de 4 a 8 letras e o caminho do arquivo de saída.">
+</p>
+
+## Integrações
+
+### ProGuard
+
+Para usar as palavras como nomes de campos e métodos, coloque o **output.txt** ao lado do arquivo de configuração do ProGuard e adicione esta opção:
+
+```text
+-obfuscationdictionary output.txt
 ```
-# +----------------------------------+
-# |    Pro Guard Keygen  -  By Mk    |
-# +----------------------------------+
-# Words: 12  |  Length: 5-8
 
-rfbKou nucPmd jWoowL zkXbfb zArzll wTafwd nQecio xVzaoy hAznjk wXzbrd
-kPntca zVxsei
-```
+O [manual do ProGuard](https://www.guardsquare.com/manual/configuration/usage#obfuscationdictionary) lista as opções equivalentes para classes e pacotes.
 
----
+## Build e uso
 
-## Build
-
-Requer [Go 1.22 ou superior](https://go.dev/dl/) e GNU Make para compilar. O binário não precisa do Go instalado para rodar.
+Para compilar, instale [Go 1.22 ou superior](https://go.dev/dl/) e GNU Make. O executável não precisa do Go para rodar.
 
 ```sh
 make build
 ```
 
-No Windows, gera `ProGuard Gen.exe`. O recurso do ícone é gerado a partir de `assets/icon.ico` quando estiver ausente ou desatualizado. O primeiro build pode precisar baixar o gerador de recursos.
+O comando gera **ProGuard Gen.exe** no Windows e **proguard-gen** no Linux e macOS. No Windows, o primeiro build pode baixar o gerador que incorpora o ícone ao executável.
 
-No Linux e macOS, gera `proguard-gen` sem recursos Windows.
+Para compilar e executar em um passo:
 
----
-
-## Uso
-
-Use `make run` ou execute o binário diretamente (`& ".\ProGuard Gen.exe"` no PowerShell ou `./proguard-gen` no Linux e macOS) e responda às perguntas:
-
+```sh
+make run
 ```
-=== Pro Guard Dictionary Generator ===
 
-How many combinations to generate? 100
-Minimum word length? 5
-Maximum word length? 8
+Informe a quantidade de palavras e os comprimentos mínimo e máximo. O gerador rejeita pedidos impossíveis, como 27 palavras de uma só letra. Cada palavra começa com uma letra ASCII minúscula; ao gerar as demais letras, o programa sorteia maiúsculas com 40% de chance.
 
-Generating 100 unique words (length 5-8)...
+O gerador salva **output.txt** ao lado do executável, com até dez palavras por linha. **Uma nova geração substitui o arquivo anterior.**
 
-Done! 100 words saved to:
-C:\...\output.txt
-```
+Crédito: **Mk**.
