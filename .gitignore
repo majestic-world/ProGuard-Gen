@@ -1,3 +1,5 @@
 ﻿.idea
-bin
-obj
+/bin/
+/proguard-gen
+/proguard-gen.exe
+/output.txt

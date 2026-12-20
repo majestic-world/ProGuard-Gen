@@ -2,64 +2,50 @@
 
 > Gerador de dicionário para ofuscação [ProGuard](https://www.guardsquare.com/proguard) — palavras únicas, comprimento variável e estilo camelCase aleatório.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
-  <img src="https://img.shields.io/badge/Native_AOT-Enabled-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
-  <img src="https://img.shields.io/badge/Output-Console-222222?style=for-the-badge&logo=gnometerminal&logoColor=white" />
-</p>
-
----
-
 ## Funcionalidades
 
-- Dicionário interno com todas as letras `a–z`
-- Define quantas combinações gerar
-- Define comprimento mínimo e máximo — cada palavra recebe um tamanho aleatório dentro do range
-- Estilo camelCase: primeira letra sempre minúscula, demais com 50% de chance de ser maiúscula
-- Garante que nenhuma palavra se repita (`HashSet`)
-- Salva `output.txt` na mesma pasta do executável com header identificador
+- Gera a quantidade solicitada de palavras únicas, com comprimentos aleatórios dentro do intervalo informado.
+- Usa apenas letras ASCII: a primeira é sempre minúscula, e cada uma das demais tem 40% de chance de ser maiúscula na geração.
+- Rejeita pedidos impossíveis: por exemplo, há apenas 26 palavras distintas de uma letra.
+- Salva `output.txt` ao lado do executável, com cabeçalho e até 10 palavras por linha. Cada execução bem-sucedida substitui o arquivo anterior.
 
 ---
 
 ## Exemplo de output
 
 ```
-# ╔══════════════════════════════════╗
-# ║   Pro Guard Keygen  ·  By Mk    ║
-# ╚══════════════════════════════════╝
-# Words: 100  |  Length: 5-8
+# +----------------------------------+
+# |    Pro Guard Keygen  -  By Mk    |
+# +----------------------------------+
+# Words: 12  |  Length: 5-8
 
-rfbKou nucPmd jWoowL zkXbfb zArzll
-wTafwd nQecio xVzaoy hAznjk wXzbrd
-kPntca zVxsei bJypru dTwteq xTutxm
+rfbKou nucPmd jWoowL zkXbfb zArzll wTafwd nQecio xVzaoy hAznjk wXzbrd
+kPntca zVxsei
 ```
 
 ---
 
 ## Build
 
-Requer [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Requer [Go 1.22 ou superior](https://go.dev/dl/) para compilar. O binário não precisa do Go instalado para rodar.
 
-### Release normal
+Windows:
 
-```bash
-dotnet publish -c Release -r win-x64
+```powershell
+go build -o proguard-gen.exe .
 ```
 
-### Native AOT (binário único, sem runtime)
+Linux e macOS:
 
-```bash
-dotnet publish -c Release -r win-x64 -p:PublishAot=true
+```sh
+go build -o proguard-gen .
 ```
-
-> O executável gerado estará em `bin\Release\net10.0\win-x64\publish\`
 
 ---
 
 ## Uso
 
-Execute o binário e responda as perguntas:
+Execute o binário (`.\proguard-gen.exe` no Windows ou `./proguard-gen` no Linux e macOS) e responda às perguntas:
 
 ```
 === Pro Guard Dictionary Generator ===
@@ -69,5 +55,7 @@ Minimum word length? 5
 Maximum word length? 8
 
 Generating 100 unique words (length 5-8)...
-Done! 100 words saved to: C:\...\output.txt
+
+Done! 100 words saved to:
+C:\...\output.txt
 ```
