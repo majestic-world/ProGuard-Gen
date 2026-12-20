@@ -2,4 +2,6 @@
 /bin/
 /proguard-gen
 /proguard-gen.exe
+/ProGuard Gen.exe
+/rsrc_windows_*.syso
 /output.txt

@@ -27,25 +27,21 @@ kPntca zVxsei
 
 ## Build
 
-Requer [Go 1.22 ou superior](https://go.dev/dl/) para compilar. O binário não precisa do Go instalado para rodar.
-
-Windows:
-
-```powershell
-go build -o proguard-gen.exe .
-```
-
-Linux e macOS:
+Requer [Go 1.22 ou superior](https://go.dev/dl/) e GNU Make para compilar. O binário não precisa do Go instalado para rodar.
 
 ```sh
-go build -o proguard-gen .
+make build
 ```
+
+No Windows, gera `ProGuard Gen.exe`. O recurso do ícone é gerado a partir de `assets/icon.ico` quando estiver ausente ou desatualizado. O primeiro build pode precisar baixar o gerador de recursos.
+
+No Linux e macOS, gera `proguard-gen` sem recursos Windows.
 
 ---
 
 ## Uso
 
-Execute o binário (`.\proguard-gen.exe` no Windows ou `./proguard-gen` no Linux e macOS) e responda às perguntas:
+Use `make run` ou execute o binário diretamente (`& ".\ProGuard Gen.exe"` no PowerShell ou `./proguard-gen` no Linux e macOS) e responda às perguntas:
 
 ```
 === Pro Guard Dictionary Generator ===
